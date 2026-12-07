@@ -1,0 +1,62 @@
+{
+  "enable": {
+    "description": "启用 Think Guard 防护",
+    "type": "bool",
+    "default": true,
+    "hint": "关闭后插件将直接透传所有模型请求，不做重试或文本清洗。"
+  },
+  "max_empty_retries": {
+    "description": "空正文自动重试次数",
+    "type": "int",
+    "default": 2,
+    "hint": "当模型返回非空 reasoning_content 但正文为空且无工具调用时，最多自动重试的次数（0~5，0 表示不重试）。"
+  },
+  "enable_stream_guard": {
+    "description": "启用流式响应保护（text_chat_stream）",
+    "type": "bool",
+    "default": true,
+    "hint": "开启流式回复时同样拦截空正文并重试，同时在写入历史前清洗最终结果中的泄漏思考。正常流式分片零缓冲透传。"
+  },
+  "enable_reasoning_rescue": {
+    "description": "重试耗尽后从思考区兜底提取正文",
+    "type": "bool",
+    "default": true,
+    "hint": "若达到最大重试次数后正文仍为空，尝试按分隔规则从 reasoning_content 末尾挽救出最终回复，避免静默漏消息。"
+  },
+  "enable_text_sanitize": {
+    "description": "入库与发送前清洗泄漏到正文的思考内容",
+    "type": "bool",
+    "default": true,
+    "hint": "在模型响应写入对话历史和发送到聊天平台之前，清洗裸露的思考标签、草稿前缀或复读循环，防止污染后续上下文。"
+  },
+  "strip_literal_think_tags": {
+    "description": "剥离正文中裸露的 <think> / <thinking> 标签块",
+    "type": "bool",
+    "default": true,
+    "hint": "自动移除正文中残留的 <think>...</think>、<thinking>...</thinking> 或孤立闭合标签前的内容。"
+  },
+  "enable_good_delimiter_rules": {
+    "description": "启用 DeepSeek 常见草稿分隔与复读截断规则",
+    "type": "bool",
+    "default": true,
+    "hint": "针对推理模型长上下文常见的 Good. 草稿前缀泄漏以及 Good./One./Output./Done./Final. 复读退化进行自动拆分与截断。"
+  },
+  "model_filter": {
+    "description": "仅对指定模型生效（逗号分隔关键词）",
+    "type": "string",
+    "default": "",
+    "hint": "留空表示对所有 OpenAI 兼容模型生效；填写如 deepseek,r1,qwq 则仅对模型名包含这些关键字的请求启用防护。"
+  },
+  "custom_rescue_regex": {
+    "description": "自定义思考区兜底提取正则（可选）",
+    "type": "string",
+    "default": "",
+    "hint": "需包含两个捕获组：第 1 组为保留的思考内容，第 2 组为提取出的最终正文（默认启用 DOTALL）。留空则使用内置规则。"
+  },
+  "custom_strip_regexes": {
+    "description": "自定义正文清洗正则列表（可选）",
+    "type": "list",
+    "default": [],
+    "hint": "每条为一段正则表达式（默认启用 DOTALL），匹配到的片段将从模型正文中移除。"
+  }
+}

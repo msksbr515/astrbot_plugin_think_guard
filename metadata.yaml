@@ -1,0 +1,8 @@
+name: astrbot_plugin_think_guard
+display_name: Think Guard · 推理模型防吞消息与思考净化
+desc: 在回复入库与发送前拦截推理模型（如 DeepSeek、QwQ 等）因思考标签异常导致的「仅思考无正文静默吃消息」并自动重试或兜底提取，同时清洗泄漏到正文中的思维链与复读循环，防止脏数据污染上下文。
+short_desc: 推理模型空正文自动重试与思考泄漏入库前净化
+version: 0.2.0
+author: msksbr515
+repo: https://github.com/msksbr515/astrbot_plugin_think_guard
+astrbot_version: ">=4.29.0"
